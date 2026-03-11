@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limit Selector</title>
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #e8f5e9;
+            --border-gray: #e0e0e0;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Top Notification Bar */
+        .notification-bar {
+            background-color: var(--light-green);
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .notif-text {
+            font-size: 0.85rem;
+            color: var(--primary-green);
+        }
+
+        /* Selection Area */
+        .content {
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .card {
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            background-color: #fcfcfc;
+        }
+
+        /* Green Highlight for selected card */
+        .card.active {
+            border: 2px solid var(--primary-green);
+            background-color: #fafffa;
+        }
+
+        .amount {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary-green);
+            margin-bottom: 8px;
+        }
+
+        .fee {
+            background: #eee;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .active .fee {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        /* Progress Bar Mockup */
+        .progress-container {
+            height: 4px;
+            width: 100%;
+            background: #eee;
+            margin-bottom: 20px;
+            display: flex;
+        }
+        .progress-red { width: 33%; background: #e53935; }
+        .progress-green { width: 67%; background: var(--primary-green); }
+
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <div class="notification-bar">
+        <span>📢</span>
+        <div class="notif-text" id="notif-content">
+            <b>Recent increases:</b> 0710****56 increased to Ksh 7,500 - just now
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-red"></div>
+        <div class="progress-green"></div>
+    </div>
+
+    <div class="content">
+        <h2>💳 Select Your Limit</h2>
+        
+        <div class="card-grid">
+            <div class="card active" onclick="selectCard(this)">
+                <div class="amount">Ksh 5,000</div>
+                <div class="fee">Fee: Ksh 69</div>
+            </div>
+
+            <div class="card" onclick="selectCard(this)">
+                <div class="amount">Ksh 7,500</div>
+                <div class="fee">Fee: Ksh 150</div>
+            </div>
+
+            <div class="card" onclick="selectCard(this)">
+                <div class="amount">Ksh 10,000</div>
+                <div class="fee">Fee: Ksh 240</div>
+            </div>
+
+            <div class="card" onclick="selectCard(this)">
+                <div class="amount">Ksh 30,000</div>
+                <div class="fee">Fee: Ksh 780</div>
+            </div>
+
+            <div class="card" onclick="selectCard(this)">
+                <div class="amount">Ksh 50,000</div>
+                <div class="fee">Fee: Ksh 1,400</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Function to handle card selection
+    function selectCard(element) {
+        // Remove active class from all cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.classList.remove('active');
+        });
+        // Add active class to clicked card
+        element.classList.add('active');
+    }
+
+    // 2. Function to rotate "Live" notifications
+    const mockData = [
+        { num: "0722****12", amt: "12,500" },
+        { num: "0795****88", amt: "40,000" },
+        { num: "0701****34", amt: "5,000" },
+        { num: "0711****90", amt: "21,000" }
+    ];
+
+    const notifElement = document.getElementById('notif-content');
+
+    setInterval(() => {
+        const randomItem = mockData[Math.floor(Math.random() * mockData.length)];
+        notifElement.style.opacity = 0; // Simple fade out
+        
+        setTimeout(() => {
+            notifElement.innerHTML = `<b>Recent increases:</b> ${randomItem.num} increased to Ksh ${randomItem.amt} - just now`;
+            notifElement.style.opacity = 1;
+        }, 300);
+
+    }, 4000); // Updates every 4 seconds
+</script>
+
+</body>
+</html>
